@@ -1,0 +1,70 @@
+[package]
+name = "rust_backend"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+argon2 = "0.5.3"                           # Password hashing library (like `argon2` npm package in JS)
+
+async-trait = "0.1.88"                     # Lets you write async functions inside traits (kind of like async methods in abstract classes in JS/TS)
+
+chrono = { version = "0.4.41", features = ["serde"] }  
+# Date/time handling (like `moment` or `dayjs` in JS). 
+# The "serde" feature means it can be serialized/deserialized into JSON.
+
+dotenv = "0.15.0"                          # Loads environment variables from a .env file (like `dotenv` in Node.js)
+
+jsonwebtoken = "9.3.1"                     # Encode/decode and verify JWTs (like `jsonwebtoken` in Node.js)
+
+serde = { version = "1.0.219", features = ["derive"] }  
+# Serialization/Deserialization framework. 
+# The "derive" feature allows using #[derive(Serialize, Deserialize)] 
+# to auto-generate JSON conversion code (like auto toJSON/fromJSON in JS).
+
+serde_json = "1.0.140"                     # JSON parser/serializer (like `JSON.parse` and `JSON.stringify` in JS)
+
+sqlx = { version = "0.8.6", features = ["runtime-async-std-native-tls", "postgres", "chrono", "uuid"] }  
+# Async database toolkit for Postgres/MySQL/SQLite. 
+# Features here enable:
+# - runtime-async-std-native-tls → async runtime support with TLS
+# - postgres → Postgres driver
+# - chrono → integrate date/time types
+# - uuid → integrate UUIDs
+# (equivalent to `sequelize` or `prisma` in Node.js)
+
+uuid = { version = "1.17.0", features = ["serde", "v4"] }  
+# Generates UUIDs. 
+# - serde → lets UUIDs be (de)serialized with JSON
+# - v4 → enables random UUID v4 generation
+# (like the `uuid` npm package)
+
+validator = { version = "0.20.0", features = ["derive"] }  
+# Input validation (email, URL, length checks). 
+# "derive" lets you auto-validate structs with #[derive(Validate)] 
+# (like the `validator` npm package with decorators in TypeScript)
+
+axum = "0.8.4"                             # Web framework built on Tokio + Tower (like `express` or `fastify` in Node.js)
+
+axum-extra = { version = "0.10.1", features = ["cookie"] }  
+# Extra utilities for Axum (like `cookie-parser` middleware in Express).
+# "cookie" adds cookie parsing/setting support.
+
+tokio = { version = "1.46.1", features = ["full"] }  
+# Asynchronous runtime (Rust’s version of Node.js event loop).
+# "full" enables all features (timers, I/O, networking, etc.).
+
+tower = "0.5.2"                            # Abstractions for async middleware + services (like Express middleware system in JS)
+
+time = "0.3.41"                            # Alternative date/time handling (like JS `Date` or `luxon`)
+
+tower-http = { version = "0.6.6", features = ["cors","trace"] }  
+# HTTP middleware for Axum/Tower.
+# - cors → Cross-Origin Resource Sharing support (like `cors` in Node.js)
+# - trace → structured logging for HTTP requests
+
+tracing-subscriber = { version = "0.3.19"}  
+# Logging and tracing subscriber (like `winston` or `pino` in Node.js)
+
+lettre = "0.11.17"                         # Email sending library (like `nodemailer` in Node.js)
+
+regex = "1.11.1"                           # Regular expression engine (like JS `RegExp`)
